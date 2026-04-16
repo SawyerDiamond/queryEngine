@@ -17,7 +17,7 @@ export const Atmosphere = () => (
     />
 
     <div
-      className="absolute top-0 left-0 w-full h-full opacity-15 z-[1]"
+      className="absolute top-0 left-0 w-full h-full opacity-15 z-1"
       style={{
         backgroundImage:
           "linear-gradient(rgba(192, 176, 142, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(192, 176, 142, 0.15) 1px, transparent 1px)",

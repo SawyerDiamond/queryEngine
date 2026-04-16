@@ -16,7 +16,7 @@ export const RevenueBarChart = ({ data }: { data: TableRow[] }) => {
   return (
     <div className="chart-container group/chart">
       <LabelTechnical className="absolute top-2.5 left-2.5 m-0!">
-        Visual // Revenue Distribution
+        Visual · Revenue Distribution
       </LabelTechnical>
 
       <div className="flex items-end gap-1 w-full h-full pt-6 pb-0 px-0">
