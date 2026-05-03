@@ -1,6 +1,5 @@
 import { useState, useCallback, useRef as useReactRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Dithering } from "@paper-design/shaders-react";
 import {
   motion,
   useScroll,
@@ -20,6 +19,7 @@ import {
   AIAggregationSection,
   CTASection,
   PageFooter,
+  DitheringInteractive,
 } from "../components";
 import { useScrollContext } from "../context/ScrollContext";
 
@@ -73,7 +73,6 @@ const AnimatedBackground = ({ progress }: { progress: any }) => {
   const ditherOpacity = useTransform(progress, (p: number) => {
     if (p <= 0) return 0.4;
     if (p >= 0.04) return 0.16;
-    // Exponential drop from 0.5 to 0.16
     return 0.16 + 0.34 * Math.pow(1 - p / 0.04, 4);
   });
   const ditherGrayscale = useTransform(progress, [0, 0.03], [0, 1]);
@@ -100,15 +99,13 @@ const AnimatedBackground = ({ progress }: { progress: any }) => {
             opacity: ditherOpacity,
             filter: ditherFilter,
           }}>
-          <Dithering
-            width="100%"
-            height="100%"
+          <DitheringInteractive
             colorBack="#08090b"
             colorFront="#3eb489"
             shape="warp"
             type="4x4"
             size={2.5}
-            speed={0.3}
+            speed={0.1}
           />
         </motion.div>
       </motion.div>

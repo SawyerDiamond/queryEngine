@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Dithering } from "@paper-design/shaders-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CornerBracket } from "../components";
+import { CornerBracket, DitheringInteractive } from "../components";
 
 type AuthMode = "signin" | "signup";
 
@@ -36,15 +35,13 @@ export const AuthPage = () => {
         {/* Left half: orange dithering shader */}
         <div className="w-1/2 relative overflow-hidden">
           <div className="absolute inset-0" style={{ opacity: 0.75 }}>
-            <Dithering
-              width="100%"
-              height="100%"
+            <DitheringInteractive
               colorBack="#08090b"
               colorFront="#e06c2d"
               shape="warp"
               type="4x4"
               size={2.5}
-              speed={0.28}
+              speed={0.1}
             />
           </div>
           {/* Dark overlay for text readability */}

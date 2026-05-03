@@ -7,6 +7,41 @@ import {
   BlinkingCursor,
 } from "../components";
 
+/* ─── Feature Card Icons ─── */
+const IconOptimize = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M8 13V4M5 7l3-3 3 3" />
+    <line x1="4" y1="12" x2="12" y2="12" />
+  </svg>
+);
+
+const IconSyntax = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 3.5L2.5 7 5 10.5M11 3.5L13.5 7 11 10.5" />
+    <line x1="6.5" y1="13" x2="9.5" y2="13" />
+  </svg>
+);
+
+const IconPlan = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="6" y="1.5" width="4" height="3" />
+    <rect x="1" y="11.5" width="4" height="3" />
+    <rect x="11" y="11.5" width="4" height="3" />
+    <line x1="8" y1="4.5" x2="3" y2="11.5" />
+    <line x1="8" y1="4.5" x2="13" y2="11.5" />
+  </svg>
+);
+
+const IconBranch = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+    <circle cx="4.5" cy="4" r="1.5" />
+    <circle cx="4.5" cy="12" r="1.5" />
+    <circle cx="11.5" cy="7.5" r="1.5" />
+    <line x1="4.5" y1="5.5" x2="4.5" y2="10.5" />
+    <path d="M4.5 6.5C4.5 7.5 7.5 7.5 11.5 7.5" />
+  </svg>
+);
+
 /* ─── Animated Section Wrapper ─── */
 const FeatureSection = ({
   children,
@@ -286,22 +321,22 @@ export const SQLEditorSection = () => {
 
   const features = [
     {
-      icon: "⚡",
+      icon: <IconOptimize />,
       title: "Auto-Optimize",
       desc: "Queries are automatically optimized for performance with intelligent indexing suggestions.",
     },
     {
-      icon: "🔍",
+      icon: <IconSyntax />,
       title: "Syntax Highlighting",
       desc: "Real-time syntax validation with context-aware SQL highlighting across dialects.",
     },
     {
-      icon: "📊",
+      icon: <IconPlan />,
       title: "Explain Plans",
       desc: "Visual query execution plans with cost analysis and bottleneck identification.",
     },
     {
-      icon: "🔄",
+      icon: <IconBranch />,
       title: "Version Control",
       desc: "Track query history, compare changes, and roll back to previous versions instantly.",
     },
@@ -484,7 +519,7 @@ export const SQLEditorSection = () => {
                 variants={scaleFade}
                 className="border border-faint-line bg-void/60 backdrop-blur-sm p-5 flex flex-col gap-2 group hover:border-mars-glow/40 transition-all duration-500 cursor-default">
                 <div className="flex items-center gap-3">
-                  <span className="text-lg">{f.icon}</span>
+                  <span className="text-mars-glow/70 shrink-0">{f.icon}</span>
                   <span className="text-xs tracking-[0.15em] uppercase text-starlight font-bold">
                     {f.title}
                   </span>
